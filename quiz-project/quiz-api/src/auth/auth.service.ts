@@ -25,11 +25,11 @@ export class AuthService {
       });
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
-        throw new ConflictException('Ye email pehle se registered hai');
+        throw new ConflictException('This email is already registered');
       }
       throw e;
     }
-    return { message: 'Account ban gaya' };
+    return { message: 'Account created' };
   }
 
   /** Email/password sahi ho to JWT token wapas karta hai */
@@ -39,7 +39,7 @@ export class AuthService {
 
     // Galat email ya galat password: jawab ek hi
     if (!user || !ok) {
-      throw new UnauthorizedException('Email ya password galat hai');
+      throw new UnauthorizedException('Incorrect email or password');
     }
     return this.jwt.signAsync({ sub: user.id });
   }

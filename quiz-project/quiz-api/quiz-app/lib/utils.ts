@@ -18,11 +18,11 @@ export function formatTime(totalSeconds: number) {
 
 /** Percent ke hisaab se message aur rang */
 export function grade(p: number) {
-  if (p >= 90) return { label: "Zabardast!", color: "var(--mint)" };
-  if (p >= 75) return { label: "Bohot achha", color: "var(--sky)" };
-  if (p >= 60) return { label: "Achha", color: "var(--lemon)" };
-  if (p >= 40) return { label: "Thori aur mehnat", color: "var(--tangerine)" };
-  return { label: "Dobara koshish karein", color: "var(--bubblegum)" };
+  if (p >= 90) return { label: "Excellent!", color: "var(--mint)" };
+  if (p >= 75) return { label: "Very good", color: "var(--sky)" };
+  if (p >= 60) return { label: "Good", color: "var(--lemon)" };
+  if (p >= 40) return { label: "Needs more practice", color: "var(--tangerine)" };
+  return { label: "Try again", color: "var(--bubblegum)" };
 }
 
 /** Har quiz ko apna rang milta hai (index ke hisaab se) */

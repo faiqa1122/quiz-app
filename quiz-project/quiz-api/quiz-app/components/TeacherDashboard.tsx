@@ -15,8 +15,8 @@ type Sort = "newest" | "high" | "low";
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: "overview", label: "Overview", icon: "chart" },
-  { id: "create", label: "Naya quiz", icon: "plus" },
-  { id: "quizzes", label: "Mere quizzes", icon: "book" },
+  { id: "create", label: "New quiz", icon: "plus" },
+  { id: "quizzes", label: "My quizzes", icon: "book" },
   { id: "results", label: "Results", icon: "users" },
 ];
 
@@ -88,11 +88,11 @@ export default function TeacherDashboard({
     const res = await fetch(`/api/quizzes/${encodeURIComponent(toDelete.id)}`, { method: "DELETE" }).catch(() => null);
     setDeleting(false);
     if (res?.ok) {
-      toast("success", "Quiz delete ho gaya");
+      toast("success", "Quiz deleted");
       setToDelete(null);
       router.refresh();
     } else {
-      toast("error", "Quiz delete nahi ho saka");
+      toast("error", "Could not delete quiz");
     }
   }
 
@@ -109,7 +109,7 @@ export default function TeacherDashboard({
         formatDate(a.createdAt),
       ]),
     ]);
-    toast("success", "CSV file download ho rahi hai");
+    toast("success", "CSV download started");
   }
 
   const firstName = name.trim().split(" ")[0];
@@ -118,7 +118,7 @@ export default function TeacherDashboard({
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <div className="card p-6" style={{ background: "var(--tangerine)", color: "#1b1446" }}>
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Teacher panel, {firstName}</h1>
-        <p className="mt-1 font-semibold">Quizzes banayein aur apne students ka score dekhein.</p>
+        <p className="mt-1 font-semibold">Create quizzes and review your students’ scores.</p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2" role="tablist">
@@ -158,7 +158,7 @@ export default function TeacherDashboard({
               <section className="card p-5">
                 <h2 className="font-display text-xl font-extrabold">Top students</h2>
                 {stats.top.length === 0 ? (
-                  <p className="mt-3 text-muted">Abhi kisi student ne quiz nahi diya.</p>
+                  <p className="mt-3 text-muted">No student has taken a quiz yet.</p>
                 ) : (
                   <ol className="mt-4 space-y-3">
                     {stats.top.map((s, i) => (
@@ -183,9 +183,9 @@ export default function TeacherDashboard({
               </section>
 
               <section className="card p-5">
-                <h2 className="font-display text-xl font-extrabold">Har quiz ka average</h2>
+                <h2 className="font-display text-xl font-extrabold">Average by quiz</h2>
                 {quizzes.length === 0 ? (
-                  <p className="mt-3 text-muted">Pehle ek quiz banayein.</p>
+                  <p className="mt-3 text-muted">Create a quiz first.</p>
                 ) : (
                   <ul className="mt-4 space-y-3">
                     {quizzes.map((q, i) => {
@@ -195,7 +195,7 @@ export default function TeacherDashboard({
                         <li key={q.id}>
                           <div className="flex justify-between gap-2 text-sm font-bold">
                             <span className="truncate">{q.title}</span>
-                            <span>{avg === null ? "Abhi koi nahi" : `${avg}%`}</span>
+                            <span>{avg === null ? "No attempts" : `${avg}%`}</span>
                           </div>
                           <div className="mt-1 h-3 overflow-hidden rounded-full border-2 border-edge">
                             <div className="h-full" style={{ width: `${avg ?? 0}%`, background: colorFor(i).bg }} />
@@ -210,15 +210,15 @@ export default function TeacherDashboard({
 
             <section className="card p-5">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-extrabold">Haal hi ke results</h2>
+                <h2 className="font-display text-xl font-extrabold">Recent results</h2>
                 {attempts.length > 0 && (
                   <button onClick={() => setTab("results")} className="btn btn-sm">
-                    Sab dekhein
+                    View all
                   </button>
                 )}
               </div>
               {attempts.length === 0 ? (
-                <p className="mt-3 text-muted">Jaise hi koi student quiz dega, yahan nazar aayega.</p>
+                <p className="mt-3 text-muted">Results will appear here as soon as students take a quiz.</p>
               ) : (
                 <ul className="mt-3 divide-y-2 divide-edge/20">
                   {attempts.slice(0, 5).map((a) => (
@@ -251,9 +251,9 @@ export default function TeacherDashboard({
             {quizzes.length === 0 ? (
               <div className="card p-8 text-center">
                 <Icon name="book" className="mx-auto h-10 w-10 text-muted" />
-                <p className="mt-3 font-display text-xl font-extrabold">Aapne abhi koi quiz nahi banaya</p>
+                <p className="mt-3 font-display text-xl font-extrabold">You have not created any quizzes yet</p>
                 <button onClick={() => setTab("create")} className="btn btn-grape mt-4">
-                  <Icon name="plus" className="h-4 w-4" /> Pehla quiz banayein
+                  <Icon name="plus" className="h-4 w-4" /> Create your first quiz
                 </button>
               </div>
             ) : (
@@ -267,16 +267,16 @@ export default function TeacherDashboard({
                         <p className="mt-1 text-sm font-semibold opacity-90">{formatDate(q.createdAt)}</p>
                       </div>
                       <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                        <p className="text-sm text-muted">{q.description || "Koi tafseel nahi."}</p>
+                        <p className="text-sm text-muted">{q.description || "No description."}</p>
                         <div className="flex flex-wrap gap-2">
-                          <span className="chip bg-grape-soft">{q.questionCount} sawal</span>
-                          <span className="chip bg-mint-soft">{q.attemptCount} ne diya</span>
+                          <span className="chip bg-grape-soft">{q.questionCount} questions</span>
+                          <span className="chip bg-mint-soft">{q.attemptCount} attempts</span>
                         </div>
                         <div className="flex gap-2">
                           <Link href={`/quizzes/${q.id}`} className="btn btn-sm flex-1">
-                            <Icon name="eye" className="h-4 w-4" /> Dekhein
+                            <Icon name="eye" className="h-4 w-4" /> View
                           </Link>
-                          <button onClick={() => setToDelete(q)} className="btn btn-sm btn-pink" aria-label={`${q.title} delete karein`}>
+                          <button onClick={() => setToDelete(q)} className="btn btn-sm btn-pink" aria-label={`Delete ${q.title}`}>
                             <Icon name="trash" className="h-4 w-4" />
                           </button>
                         </div>
@@ -295,8 +295,8 @@ export default function TeacherDashboard({
             {attempts.length === 0 ? (
               <div className="card p-8 text-center">
                 <Icon name="users" className="mx-auto h-10 w-10 text-muted" />
-                <p className="mt-3 font-display text-xl font-extrabold">Abhi koi result nahi</p>
-                <p className="mt-1 text-muted">Students ke quiz dene par unka score yahan aayega.</p>
+                <p className="mt-3 font-display text-xl font-extrabold">No results yet</p>
+                <p className="mt-1 text-muted">Student scores will appear here after they take a quiz.</p>
               </div>
             ) : (
               <>
@@ -306,23 +306,23 @@ export default function TeacherDashboard({
                     <input
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Student, email ya quiz dhoondein"
+                      placeholder="Search students, emails, or quizzes"
                       className="input py-2 pl-9"
-                      aria-label="Results dhoondein"
+                      aria-label="Search results"
                     />
                   </label>
-                  <select value={quizFilter} onChange={(e) => setQuizFilter(e.target.value)} className="input w-auto py-2" aria-label="Quiz chunein">
-                    <option value="all">Saare quizzes</option>
+                  <select value={quizFilter} onChange={(e) => setQuizFilter(e.target.value)} className="input w-auto py-2" aria-label="Choose quiz">
+                    <option value="all">All quizzes</option>
                     {quizzes.map((q) => (
                       <option key={q.id} value={q.id}>
                         {q.title}
                       </option>
                     ))}
                   </select>
-                  <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input w-auto py-2" aria-label="Tarteeb">
-                    <option value="newest">Naye pehle</option>
-                    <option value="high">Zyada score pehle</option>
-                    <option value="low">Kam score pehle</option>
+                  <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input w-auto py-2" aria-label="Sort">
+                    <option value="newest">Newest first</option>
+                    <option value="high">Highest score first</option>
+                    <option value="low">Lowest score first</option>
                   </select>
                   <button onClick={exportCsv} className="btn btn-mint">
                     <Icon name="download" className="h-4 w-4" /> CSV download
@@ -366,7 +366,7 @@ export default function TeacherDashboard({
                       {filteredResults.length === 0 && (
                         <tr>
                           <td colSpan={4} className="p-6 text-center text-muted">
-                            Is filter se koi result nahi mila.
+                            No results match this filter.
                           </td>
                         </tr>
                       )}
@@ -381,9 +381,9 @@ export default function TeacherDashboard({
 
       <ConfirmDialog
         open={toDelete !== null}
-        title="Quiz delete karein?"
-        message={`"${toDelete?.title ?? ""}" aur uske saare results hamesha ke liye delete ho jayenge.`}
-        confirmLabel="Haan, delete karo"
+        title="Delete quiz?"
+        message={`"${toDelete?.title ?? ""}" and all of its results will be permanently deleted.`}
+        confirmLabel="Yes, delete"
         loading={deleting}
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}

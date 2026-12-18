@@ -44,7 +44,7 @@ export class AuthController {
       ...this.cookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-    return { message: 'Login ho gaya' };
+    return { message: 'Logged in successfully' };
   }
 
   @Public()
@@ -52,7 +52,7 @@ export class AuthController {
   @Post('logout')
   logout(@Res({ passthrough: true }) res: Response) {
     res.clearCookie(SESSION_COOKIE, this.cookieOptions());
-    return { message: 'Logout ho gaya' };
+    return { message: 'Logged out successfully' };
   }
 
   @Get('me')

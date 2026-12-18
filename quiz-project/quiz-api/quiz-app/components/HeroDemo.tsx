@@ -17,7 +17,7 @@ const QUESTIONS: Q[] = [
     answer: 1,
   },
   {
-    q: "2 + 2 * 3 ka jawab kya hai?",
+    q: "What is 2 + 2 * 3?",
     options: ["12", "10", "8", "6"],
     answer: 2,
   },
@@ -58,10 +58,10 @@ export default function HeroDemo() {
     <div className="card anim-float relative p-5 sm:p-6" style={{ ["--r" as string]: "1.5deg" }}>
       <div className="mb-4 flex items-center justify-between">
         <span className="chip bg-lemon-soft">
-          <Icon name="sparkle" className="h-3.5 w-3.5" /> Khud try karein
+          <Icon name="sparkle" className="h-3.5 w-3.5" /> Try it yourself
         </span>
         <span className="text-sm font-bold text-muted">
-          {finished ? "Khatam" : `${index + 1} / ${QUESTIONS.length}`}
+          {finished ? "Finished" : `${index + 1} / ${QUESTIONS.length}`}
         </span>
       </div>
 
@@ -71,10 +71,10 @@ export default function HeroDemo() {
             {score} / {QUESTIONS.length}
           </p>
           <p className="mt-2 font-semibold text-muted">
-            {score === QUESTIONS.length ? "Poore number! Zabardast." : "Achhi koshish! Dobara try karein."}
+            {score === QUESTIONS.length ? "Perfect score! Excellent!" : "Good effort! Try again."}
           </p>
           <button onClick={restart} className="btn btn-lemon mt-5">
-            Dobara khelein
+            Play again
           </button>
         </div>
       ) : (
@@ -110,7 +110,7 @@ export default function HeroDemo() {
           </div>
           <div className="mt-4 flex justify-end">
             <button onClick={next} disabled={picked === null} className="btn btn-grape btn-sm">
-              {index + 1 === QUESTIONS.length ? "Result dekhein" : "Agla sawal"}
+              {index + 1 === QUESTIONS.length ? "View result" : "Next question"}
               <Icon name="arrowRight" className="h-4 w-4" />
             </button>
           </div>

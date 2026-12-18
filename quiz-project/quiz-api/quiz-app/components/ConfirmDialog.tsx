@@ -50,7 +50,7 @@ export default function ConfirmDialog({
         <p className="mt-2 text-muted">{message}</p>
         <div className="mt-5 flex justify-end gap-2">
           <button onClick={onCancel} className="btn btn-sm">
-            Nahi, rehne do
+            No, keep it
           </button>
           <button onClick={onConfirm} disabled={loading} className="btn btn-sm btn-pink">
             {loading ? "Wait..." : confirmLabel}

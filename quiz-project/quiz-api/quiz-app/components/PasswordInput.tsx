@@ -38,7 +38,7 @@ export default function PasswordInput({
         type="button"
         onClick={() => setShow((s) => !s)}
         className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted hover:text-ink"
-        aria-label={show ? "Password chhupayein" : "Password dikhayein"}
+        aria-label={show ? "Hide password" : "Show password"}
       >
         <Icon name={show ? "eyeOff" : "eye"} />
       </button>
@@ -57,11 +57,11 @@ export function passwordStrength(pw: string) {
 }
 
 const LEVELS = [
-  { label: "Bohot kamzor", color: "var(--bubblegum)" },
-  { label: "Kamzor", color: "var(--tangerine)" },
-  { label: "Theek hai", color: "var(--lemon)" },
-  { label: "Achha", color: "var(--sky)" },
-  { label: "Mazboot", color: "var(--mint)" },
+  { label: "Very weak", color: "var(--bubblegum)" },
+  { label: "Weak", color: "var(--tangerine)" },
+  { label: "Fair", color: "var(--lemon)" },
+  { label: "Good", color: "var(--sky)" },
+  { label: "Strong", color: "var(--mint)" },
 ];
 
 export function StrengthMeter({ password }: { password: string }) {

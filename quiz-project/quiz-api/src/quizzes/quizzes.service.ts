@@ -90,7 +90,7 @@ export class QuizzesService {
         },
       },
     });
-    if (!quiz) throw new NotFoundException('Quiz nahi mila');
+    if (!quiz) throw new NotFoundException('Quiz not found');
 
     const isOwner = user.role === 'TEACHER' && quiz.createdById === user.id;
     return {
@@ -111,12 +111,12 @@ export class QuizzesService {
       where: { id },
       select: { createdById: true },
     });
-    if (!quiz) throw new NotFoundException('Quiz nahi mila');
+    if (!quiz) throw new NotFoundException('Quiz not found');
     // Sirf banane wala teacher delete kar sakta hai
     if (quiz.createdById !== teacherId) {
-      throw new ForbiddenException('Ye quiz aapka nahi hai');
+      throw new ForbiddenException('This quiz does not belong to you');
     }
     await this.prisma.quiz.delete({ where: { id } });
-    return { message: 'Quiz delete ho gaya' };
+    return { message: 'Quiz deleted' };
   }
 }

@@ -52,7 +52,7 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
   async function submit() {
     setTried(true);
     if (!titleOk || completeCount !== questions.length) {
-      toast("error", "Title aur har sawal ke saare khane bharein");
+      toast("error", "Fill in the title and every question");
       return;
     }
     setLoading(true);
@@ -69,14 +69,14 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
     setLoading(false);
 
     if (res?.ok) {
-      toast("success", "Quiz ban gaya!");
+      toast("success", "Quiz created!");
       setTitle("");
       setDescription("");
       setQuestions([blank()]);
       setTried(false);
       onCreated();
     } else {
-      toast("error", errorMessage(data, "Quiz nahi ban saka"));
+      toast("error", errorMessage(data, "Could not create quiz"));
     }
   }
 
@@ -86,26 +86,26 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
         <div className="card p-5">
           <label className="block">
             <span className="mb-1 flex justify-between text-sm font-bold">
-              Quiz ka title <span className="text-muted">{title.length}/100</span>
+              Quiz title <span className="text-muted">{title.length}/100</span>
             </span>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               maxLength={100}
-              placeholder="Jaise: JavaScript Basics"
+              placeholder="Example: JavaScript Basics"
               className={`input ${tried && !titleOk ? "input-error" : ""}`}
             />
           </label>
           <label className="mt-4 block">
             <span className="mb-1 flex justify-between text-sm font-bold">
-              Tafseel (zaroori nahi) <span className="text-muted">{description.length}/500</span>
+              Description (optional) <span className="text-muted">{description.length}/500</span>
             </span>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               maxLength={500}
               rows={2}
-              placeholder="Quiz kis topic par hai?"
+              placeholder="What topic does this quiz cover?"
               className="input resize-none"
             />
           </label>
@@ -113,19 +113,19 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
 
         {questions.map((q, qi) => (
           <fieldset key={qi} className="card p-5">
-            <legend className="sr-only">Sawal {qi + 1}</legend>
+            <legend className="sr-only">Question {qi + 1}</legend>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="chip text-white" style={{ background: "var(--grape)" }}>
-                Sawal {qi + 1}
+                Question {qi + 1}
               </span>
               <div className="flex gap-1.5">
-                <button type="button" onClick={() => move(qi, -1)} disabled={qi === 0} className="btn btn-sm" aria-label="Upar karein">
+                <button type="button" onClick={() => move(qi, -1)} disabled={qi === 0} className="btn btn-sm" aria-label="Move up">
                   <Icon name="up" className="h-4 w-4" />
                 </button>
-                <button type="button" onClick={() => move(qi, 1)} disabled={qi === questions.length - 1} className="btn btn-sm" aria-label="Neeche karein">
+                <button type="button" onClick={() => move(qi, 1)} disabled={qi === questions.length - 1} className="btn btn-sm" aria-label="Move down">
                   <Icon name="down" className="h-4 w-4" />
                 </button>
-                <button type="button" onClick={() => duplicate(qi)} disabled={questions.length >= 50} className="btn btn-sm" aria-label="Sawal ki copy banayein" title="Copy">
+                <button type="button" onClick={() => duplicate(qi)} disabled={questions.length >= 50} className="btn btn-sm" aria-label="Duplicate question" title="Copy">
                   <Icon name="copy" className="h-4 w-4" />
                 </button>
                 <button
@@ -133,7 +133,7 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
                   onClick={() => setQuestions((qs) => qs.filter((_, idx) => idx !== qi))}
                   disabled={questions.length === 1}
                   className="btn btn-sm btn-pink"
-                  aria-label="Sawal hataein"
+                  aria-label="Delete question"
                 >
                   <Icon name="trash" className="h-4 w-4" />
                 </button>
@@ -144,7 +144,7 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
               value={q.text}
               onChange={(e) => patch(qi, { text: e.target.value })}
               maxLength={500}
-              placeholder="Sawal likhein"
+              placeholder="Write a question"
               className={`input mt-3 ${tried && q.text.trim() === "" ? "input-error" : ""}`}
             />
 
@@ -157,8 +157,8 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
                       type="button"
                       onClick={() => patch(qi, { correctIndex: oi })}
                       aria-pressed={correct}
-                      aria-label={`Option ${"ABCD"[oi]} ko sahi jawab banayein`}
-                      title="Sahi jawab chunein"
+                      aria-label={`Mark option ${"ABCD"[oi]} as the correct answer`}
+                      title="Choose the correct answer"
                       className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-edge font-extrabold text-[#1b1446] transition-transform active:scale-90"
                       style={{ background: correct ? "var(--mint)" : "var(--surface)", color: correct ? "#1b1446" : "var(--text)" }}
                     >
@@ -175,7 +175,7 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
                 );
               })}
             </div>
-            <p className="mt-2 text-xs text-muted">Sahi jawab wale option ke gol button par click karein (hara ho jayega).</p>
+            <p className="mt-2 text-xs text-muted">Click the circular button beside the correct option; it will turn green.</p>
           </fieldset>
         ))}
 
@@ -185,28 +185,28 @@ export default function QuizBuilder({ onCreated }: { onCreated: () => void }) {
           disabled={questions.length >= 50}
           className="btn btn-lemon self-start"
         >
-          <Icon name="plus" className="h-4 w-4" /> Sawal jodein
+          <Icon name="plus" className="h-4 w-4" /> Add question
         </button>
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="card p-5">
-          <h3 className="font-display text-lg font-extrabold">Quiz ka haal</h3>
+          <h3 className="font-display text-lg font-extrabold">Quiz status</h3>
           <ul className="mt-3 space-y-2 text-sm font-semibold">
             <li className="flex items-center gap-2">
               <Icon name={titleOk ? "check" : "x"} className={`h-4 w-4 ${titleOk ? "text-[#0e9f77]" : "text-muted"}`} />
-              Title likha hai
+              Title added
             </li>
             <li className="flex items-center gap-2">
               <Icon name={completeCount === questions.length ? "check" : "x"} className={`h-4 w-4 ${completeCount === questions.length ? "text-[#0e9f77]" : "text-muted"}`} />
-              {completeCount} / {questions.length} sawal mukammal
+              {completeCount} / {questions.length} questions complete
             </li>
           </ul>
           <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-edge">
             <div className="h-full transition-all" style={{ width: `${(completeCount / questions.length) * 100}%`, background: "var(--mint)" }} />
           </div>
           <button type="button" onClick={submit} disabled={loading} className="btn btn-grape mt-5 w-full py-3">
-            {loading ? "Ban raha hai..." : "Quiz banayein"}
+            {loading ? "Creating..." : "Create quiz"}
           </button>
         </div>
       </aside>

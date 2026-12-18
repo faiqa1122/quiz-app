@@ -24,7 +24,7 @@ export default function SignupPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (password !== confirm) {
-      setError("Dono password ek jaise hone chahiye");
+      setError("Both passwords must match");
       return;
     }
     setLoading(true);
@@ -38,13 +38,13 @@ export default function SignupPage() {
 
     if (!res) {
       setLoading(false);
-      setError("Server se rabta nahi ho raha. Internet ya backend check karein.");
+      setError("Unable to connect to the server. Check your internet connection or backend.");
       return;
     }
 
     const data = await res.json().catch(() => null);
     if (res.ok) {
-      toast("success", "Account ban gaya! Ab login karein.");
+      toast("success", "Account created! Please log in.");
       router.push("/login");
     } else {
       setLoading(false);
@@ -54,23 +54,23 @@ export default function SignupPage() {
 
   return (
     <AuthShell
-      title="Apna account banayein"
-      subtitle="Bas 1 minute lagega"
+      title="Create your account"
+      subtitle="It takes just one minute"
       footer={
         <>
-          Account pehle se hai?{" "}
+          Already have an account?{" "}
           <Link href="/login" className="font-bold text-grape underline">
-            Login karein
+            Log in
           </Link>
         </>
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="block">
-          <span className="mb-1 block text-sm font-bold">Naam</span>
+          <span className="mb-1 block text-sm font-bold">Name</span>
           <input
             name="name"
-            placeholder="Aapka naam"
+            placeholder="Your name"
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -85,7 +85,7 @@ export default function SignupPage() {
           <input
             type="email"
             name="email"
-            placeholder="aap@example.com"
+            placeholder="you@example.com"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -98,7 +98,7 @@ export default function SignupPage() {
           <span className="mb-1 block text-sm font-bold">Password</span>
           <PasswordInput
             name="password"
-            placeholder="Kam se kam 8 characters"
+            placeholder="At least 8 characters"
             autoComplete="new-password"
             value={password}
             onChange={setPassword}
@@ -106,16 +106,16 @@ export default function SignupPage() {
           <StrengthMeter password={password} />
         </div>
         <div>
-          <span className="mb-1 block text-sm font-bold">Password dobara</span>
+          <span className="mb-1 block text-sm font-bold">Confirm password</span>
           <PasswordInput
             name="confirm"
-            placeholder="Wahi password dobara likhein"
+            placeholder="Enter the password again"
             autoComplete="new-password"
             value={confirm}
             onChange={setConfirm}
             invalid={mismatch}
           />
-          {mismatch && <p className="mt-1 text-xs font-semibold text-[#e5254f]">Password match nahi kar raha</p>}
+          {mismatch && <p className="mt-1 text-xs font-semibold text-[#e5254f]">Passwords do not match</p>}
         </div>
 
         {error && (
@@ -125,7 +125,7 @@ export default function SignupPage() {
         )}
 
         <button disabled={loading || password.length < 8} className="btn btn-grape py-3">
-          {loading ? "Account ban raha hai..." : "Account banayein"}
+          {loading ? "Creating account..." : "Create account"}
           {!loading && <Icon name="arrowRight" className="h-5 w-5" />}
         </button>
       </form>

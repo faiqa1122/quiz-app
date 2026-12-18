@@ -15,7 +15,7 @@ const body = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "QuizSpark",
-  description: "Teachers quizzes banayein, students quizzes dein aur apna score dekhein",
+  description: "Teachers create quizzes, students take quizzes, and everyone sees scores.",
 };
 
 // Page dikhne se pehle saved theme lagata hai (taake flash na ho)

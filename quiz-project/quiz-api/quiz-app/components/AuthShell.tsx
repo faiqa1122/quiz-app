@@ -24,19 +24,19 @@ export default function AuthShell({
           <Icon name="bolt" className="h-6 w-6" /> QuizSpark
         </Link>
         <h2 className="relative z-10 mt-6 max-w-xs font-display text-3xl font-extrabold leading-tight">
-          Class ka har quiz, ek jagah.
+          Every class quiz in one place.
         </h2>
         <div className="anim-float absolute left-8 top-44 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--tangerine)", ["--r" as string]: "-4deg" }}>
-          <p className="font-bold">Teacher quiz banata hai</p>
-          <p className="text-sm">Sawal, 4 options, sahi jawab</p>
+          <p className="font-bold">Teachers create quizzes</p>
+          <p className="text-sm">Questions, 4 options, correct answer</p>
         </div>
         <div className="anim-float absolute right-6 top-64 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--mint)", ["--r" as string]: "3deg", animationDelay: "-1.5s" }}>
-          <p className="font-bold">Student quiz deta hai</p>
-          <p className="text-sm">Timer ke saath, ek ek sawal</p>
+          <p className="font-bold">Students take quizzes</p>
+          <p className="text-sm">Timed, one question at a time</p>
         </div>
         <div className="anim-float absolute bottom-8 left-14 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--lemon)", ["--r" as string]: "-2deg", animationDelay: "-3s" }}>
-          <p className="font-bold">Score foran milta hai</p>
-          <p className="text-sm">Result teacher ko bhi dikhta hai</p>
+          <p className="font-bold">Instant scores</p>
+          <p className="text-sm">Results are visible to teachers too</p>
         </div>
       </aside>
 

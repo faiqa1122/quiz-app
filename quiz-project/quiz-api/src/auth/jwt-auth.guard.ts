@@ -35,7 +35,7 @@ export class JwtAuthGuard implements CanActivate {
     const req = context.switchToHttp().getRequest<AuthedRequest>();
     const token: unknown = req.cookies?.[SESSION_COOKIE];
     if (typeof token !== 'string' || !token) {
-      throw new UnauthorizedException('Pehle login karein');
+      throw new UnauthorizedException('Please log in first');
     }
 
     let userId: string;
@@ -43,14 +43,14 @@ export class JwtAuthGuard implements CanActivate {
       const payload = await this.jwt.verifyAsync<{ sub: string }>(token);
       userId = payload.sub;
     } catch {
-      throw new UnauthorizedException('Session khatam ho gaya, dobara login karein');
+      throw new UnauthorizedException('Your session has expired. Please log in again');
     }
 
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { id: true, role: true },
     });
-    if (!user) throw new UnauthorizedException('Session sahi nahi hai');
+    if (!user) throw new UnauthorizedException('Invalid session');
 
     req.user = user;
     return true;

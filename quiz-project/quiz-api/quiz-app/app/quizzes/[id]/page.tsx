@@ -26,11 +26,11 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
         <Navbar user={user} />
         <main className="mx-auto w-full max-w-3xl px-4 py-8">
           <Link href="/teacher" className="btn btn-sm">
-            <Icon name="arrowLeft" className="h-4 w-4" /> Wapas
+            <Icon name="arrowLeft" className="h-4 w-4" /> Back
           </Link>
           <h1 className="mt-5 font-display text-3xl font-extrabold">{quiz.title}</h1>
           {quiz.description && <p className="mt-1 text-muted">{quiz.description}</p>}
-          <p className="mt-2 text-sm font-semibold text-muted">Sirf aap ko sahi jawab nazar aate hain.</p>
+          <p className="mt-2 text-sm font-semibold text-muted">Only you can see the correct answers.</p>
           <ol className="mt-6 flex flex-col gap-4">
             {quiz.questions.map((q, qi) => (
               <li key={q.id} className="card p-5">
@@ -73,7 +73,7 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
       <main className="mx-auto w-full max-w-3xl px-4 py-8">
         {done ? (
           <div className="card mx-auto max-w-xl p-8 text-center">
-            <h1 className="font-display text-2xl font-extrabold">Ye quiz aap de chuke hain</h1>
+            <h1 className="font-display text-2xl font-extrabold">You have already taken this quiz</h1>
             <p className="mt-1 text-muted">{quiz.title}</p>
             <div className="mt-6 flex justify-center">
               <ScoreRing
@@ -84,7 +84,7 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
               />
             </div>
             <Link href="/dashboard" className="btn btn-grape mt-7 px-6 py-3">
-              Dashboard par wapas
+              Back to dashboard
             </Link>
           </div>
         ) : (

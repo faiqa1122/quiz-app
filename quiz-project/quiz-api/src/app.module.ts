@@ -16,11 +16,11 @@ import { AttemptsModule } from './attempts/attempts.module';
       // Zaroori settings na hon to server start hi nahi hoga
       validate: (env: Record<string, unknown>) => {
         if (!env.DATABASE_URL) {
-          throw new Error('DATABASE_URL .env mein nahi hai');
+          throw new Error('DATABASE_URL is missing from .env');
         }
         const secret = env.SESSION_SECRET;
         if (typeof secret !== 'string' || secret.length < 32) {
-          throw new Error('SESSION_SECRET .env mein hona chahiye (kam se kam 32 characters)');
+          throw new Error('SESSION_SECRET must be set in .env (at least 32 characters)');
         }
         return env;
       },

@@ -18,13 +18,13 @@ export class AttemptsService {
       where: { id: dto.quizId },
       select: { id: true, questions: { select: { id: true, correctIndex: true } } },
     });
-    if (!quiz) throw new NotFoundException('Quiz nahi mila');
+    if (!quiz) throw new NotFoundException('Quiz not found');
 
     // Har sawal ka jawab hona chahiye, na kam na zyada, na dobara
     const answerByQuestion = new Map<string, number>();
     for (const a of dto.answers) {
       if (answerByQuestion.has(a.questionId)) {
-        throw new BadRequestException('Ek sawal ka jawab do dafa aaya hai');
+        throw new BadRequestException('An answer was submitted twice for one question');
       }
       answerByQuestion.set(a.questionId, a.selectedIndex);
     }
@@ -32,7 +32,7 @@ export class AttemptsService {
       answerByQuestion.size === quiz.questions.length &&
       quiz.questions.every((q) => answerByQuestion.has(q.id));
     if (!allAnswered) {
-      throw new BadRequestException('Saare sawalon ka jawab dein');
+      throw new BadRequestException('Answer every question');
     }
 
     const score = quiz.questions.filter(
@@ -48,7 +48,7 @@ export class AttemptsService {
     } catch (e) {
       // Database ka unique rule: ek student ek quiz ek hi dafa de sakta hai
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
-        throw new ConflictException('Aap ye quiz pehle de chuke hain');
+        throw new ConflictException('You have already taken this quiz');
       }
       throw e;
     }

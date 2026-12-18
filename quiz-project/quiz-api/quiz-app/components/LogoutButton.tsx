@@ -13,7 +13,7 @@ export default function LogoutButton() {
   async function logout() {
     setLoading(true);
     await fetch("/api/auth/logout", { method: "POST" });
-    toast("info", "Logout ho gaya");
+    toast("info", "Logged out");
     router.push("/login");
     router.refresh();
   }

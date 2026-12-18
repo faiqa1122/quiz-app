@@ -9,7 +9,7 @@ import type { MyAttempt, QuizSummary } from "@/lib/types";
 
 type Filter = "all" | "pending" | "done";
 
-const TITLES = ["Naya student", "Seekhne wala", "Quiz shauqeen", "Quiz master", "Quiz legend"];
+const TITLES = ["New student", "Learner", "Quiz enthusiast", "Quiz master", "Quiz legend"];
 
 export default function StudentDashboard({
   name,
@@ -56,9 +56,9 @@ export default function StudentDashboard({
 
   const firstName = name.trim().split(" ")[0];
   const tabs: { id: Filter; label: string; count: number }[] = [
-    { id: "all", label: "Sab", count: quizzes.length },
-    { id: "pending", label: "Baqi", count: stats.pending },
-    { id: "done", label: "Mukammal", count: stats.done },
+    { id: "all", label: "All", count: quizzes.length },
+    { id: "pending", label: "Pending", count: stats.pending },
+    { id: "done", label: "Completed", count: stats.done },
   ];
 
   return (
@@ -66,14 +66,14 @@ export default function StudentDashboard({
       <section className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="card p-6" style={{ background: "var(--grape)", color: "#fff" }}>
           <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Assalam o Alaikum, {firstName}
+            Welcome, {firstName}
           </h1>
           <p className="mt-2 max-w-md font-medium text-white/85">
             {stats.pending > 0
-              ? `Aapke liye ${stats.pending} naye quizzes intezar kar rahe hain.`
+              ? `${stats.pending} new quizzes are waiting for you.`
               : stats.done > 0
-                ? "Aapne saare quizzes mukammal kar liye. Shabash!"
-                : "Abhi koi quiz nahi hai. Teacher ke quiz banate hi yahan nazar aayega."}
+                ? "You completed all quizzes. Well done!"
+                : "No quizzes are available yet. They will appear here when a teacher creates one."}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <span className="chip text-[#1b1446]" style={{ background: "var(--lemon)" }}>
@@ -91,9 +91,9 @@ export default function StudentDashboard({
 
         <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:grid-rows-3 lg:gap-3">
           {[
-            { label: "Mukammal quizzes", value: stats.done, bg: "var(--mint)", icon: "check" as const },
+            { label: "Completed quizzes", value: stats.done, bg: "var(--mint)", icon: "check" as const },
             { label: "Average score", value: `${stats.avg}%`, bg: "var(--sky)", icon: "chart" as const },
-            { label: "Sabse behtar", value: `${stats.best}%`, bg: "var(--lemon)", icon: "trophy" as const },
+            { label: "Best score", value: `${stats.best}%`, bg: "var(--lemon)", icon: "trophy" as const },
           ].map((s) => (
             <div
               key={s.label}
@@ -119,9 +119,9 @@ export default function StudentDashboard({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Quiz ya teacher dhoondein"
+                placeholder="Search quizzes or teachers"
                 className="input py-2 pl-9"
-                aria-label="Quiz dhoondein"
+                aria-label="Search quizzes"
               />
             </label>
           </div>
@@ -146,12 +146,12 @@ export default function StudentDashboard({
             <div className="card mt-5 p-8 text-center">
               <Icon name="book" className="mx-auto h-10 w-10 text-muted" />
               <p className="mt-3 font-display text-xl font-extrabold">
-                {quizzes.length === 0 ? "Abhi koi quiz nahi" : "Is filter mein koi quiz nahi mila"}
+                {quizzes.length === 0 ? "No quizzes yet" : "No quizzes match this filter"}
               </p>
               <p className="mt-1 text-muted">
                 {quizzes.length === 0
-                  ? "Jaise hi teacher quiz banayega, wo yahan nazar aayega."
-                  : "Search saaf karein ya doosra tab chunein."}
+                  ? "New quizzes will appear here when a teacher creates them."
+                  : "Clear the search or choose another tab."}
               </p>
             </div>
           ) : (
@@ -166,10 +166,10 @@ export default function StudentDashboard({
                       <p className="mt-1 text-sm font-semibold opacity-90">Teacher: {q.teacher}</p>
                     </div>
                     <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                      <p className="text-sm text-muted">{q.description || "Koi tafseel nahi di gayi."}</p>
+                      <p className="text-sm text-muted">{q.description || "No description provided."}</p>
                       <div className="flex items-center justify-between gap-3">
                         <span className="chip">
-                          <Icon name="flag" className="h-3.5 w-3.5" /> {q.questionCount} sawal
+                          <Icon name="flag" className="h-3.5 w-3.5" /> {q.questionCount} questions
                         </span>
                         {attempt ? (
                           <div className="flex items-center gap-2">
@@ -180,7 +180,7 @@ export default function StudentDashboard({
                           </div>
                         ) : (
                           <Link href={`/quizzes/${q.id}`} className="btn btn-grape btn-sm">
-                            Start karein <Icon name="arrowRight" className="h-4 w-4" />
+                            Start <Icon name="arrowRight" className="h-4 w-4" />
                           </Link>
                         )}
                       </div>
@@ -193,12 +193,12 @@ export default function StudentDashboard({
         </div>
 
         <aside>
-          <h2 className="font-display text-2xl font-extrabold">Mere results</h2>
+          <h2 className="font-display text-2xl font-extrabold">My results</h2>
           {attempts.length === 0 ? (
             <div className="card mt-4 p-6 text-center">
               <Icon name="trophy" className="mx-auto h-9 w-9 text-muted" />
-              <p className="mt-2 font-bold">Abhi koi result nahi</p>
-              <p className="text-sm text-muted">Pehla quiz dein, score yahan dikhega.</p>
+              <p className="mt-2 font-bold">No results yet</p>
+              <p className="text-sm text-muted">Take your first quiz and your score will appear here.</p>
             </div>
           ) : (
             <ul className="mt-4 flex flex-col gap-3">

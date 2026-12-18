@@ -30,13 +30,13 @@ export default function LoginPage() {
 
     if (!res) {
       setLoading(false);
-      setError("Server se rabta nahi ho raha. Internet ya backend check karein.");
+      setError("Unable to connect to the server. Check your internet connection or backend.");
       return;
     }
 
     const data = await res.json().catch(() => null);
     if (res.ok) {
-      toast("success", "Login ho gaya, khush amdeed!");
+      toast("success", "Logged in successfully. Welcome!");
       router.push("/dashboard");
       router.refresh();
     } else {
@@ -47,13 +47,13 @@ export default function LoginPage() {
 
   return (
     <AuthShell
-      title="Wapas aaye, khush amdeed"
-      subtitle="Apne account mein login karein"
+      title="Welcome back"
+      subtitle="Log in to your account"
       footer={
         <>
-          Naya account chahiye?{" "}
+          Need a new account?{" "}
           <Link href="/signup" className="font-bold text-grape underline">
-            Signup karein
+            Sign up
           </Link>
         </>
       }
@@ -64,7 +64,7 @@ export default function LoginPage() {
           <input
             type="email"
             name="email"
-            placeholder="aap@example.com"
+            placeholder="you@example.com"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -77,7 +77,7 @@ export default function LoginPage() {
           <span className="mb-1 block text-sm font-bold">Password</span>
           <PasswordInput
             name="password"
-            placeholder="Apna password"
+            placeholder="Enter your password"
             autoComplete="current-password"
             value={password}
             onChange={setPassword}
@@ -92,7 +92,7 @@ export default function LoginPage() {
         )}
 
         <button disabled={loading} className="btn btn-grape py-3">
-          {loading ? "Login ho raha hai..." : "Login karein"}
+          {loading ? "Logging in..." : "Log in"}
           {!loading && <Icon name="arrowRight" className="h-5 w-5" />}
         </button>
       </form>

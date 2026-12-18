@@ -73,7 +73,7 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
       setResult({ score: data.score, total: data.total });
       setPhase("result");
     } else {
-      toast("error", errorMessage(data, "Submit nahi ho saka, dobara koshish karein"));
+      toast("error", errorMessage(data, "Could not submit. Please try again."));
     }
   }
 
@@ -82,30 +82,30 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
     return (
       <div className="card anim-pop mx-auto max-w-xl p-6 sm:p-8">
         <span className="chip bg-lemon-soft">
-          <Icon name="bolt" className="h-3.5 w-3.5" /> Quiz tayyar hai
+          <Icon name="bolt" className="h-3.5 w-3.5" /> Quiz ready
         </span>
         <h1 className="mt-3 font-display text-3xl font-extrabold">{quiz.title}</h1>
         {quiz.description && <p className="mt-2 text-muted">{quiz.description}</p>}
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="chip bg-grape-soft">
-            <Icon name="flag" className="h-3.5 w-3.5" /> {questions.length} sawal
+            <Icon name="flag" className="h-3.5 w-3.5" /> {questions.length} questions
           </span>
           <span className="chip bg-mint-soft">
-            <Icon name="clock" className="h-3.5 w-3.5" /> Timer chalega
+            <Icon name="clock" className="h-3.5 w-3.5" /> Timer running
           </span>
-          <span className="chip bg-pink-soft">Sirf ek dafa de sakte hain</span>
+          <span className="chip bg-pink-soft">One attempt only</span>
         </div>
         <ul className="mt-5 list-disc space-y-1 pl-5 text-sm text-muted">
-          <li>Keyboard se 1, 2, 3, 4 dabake jawab chun sakte hain</li>
-          <li>Left aur right arrow se sawal badal sakte hain</li>
-          <li>Mushkil sawal par flag laga kar baad mein wapas aa sakte hain</li>
+          <li>Use keys 1, 2, 3, or 4 to choose an answer</li>
+          <li>Use left and right arrow keys to change questions</li>
+          <li>Flag difficult questions and return to them later</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           <button onClick={() => setPhase("playing")} className="btn btn-grape px-6 py-3">
-            Quiz shuru karein <Icon name="arrowRight" />
+            Start quiz <Icon name="arrowRight" />
           </button>
           <Link href="/dashboard" className="btn px-6 py-3">
-            Wapas
+            Back
           </Link>
         </div>
       </div>
@@ -126,17 +126,17 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <span className="chip bg-mint-soft">
-            <Icon name="check" className="h-3.5 w-3.5" /> {result.score} sahi
+            <Icon name="check" className="h-3.5 w-3.5" /> {result.score} correct
           </span>
           <span className="chip bg-pink-soft">
-            <Icon name="x" className="h-3.5 w-3.5" /> {result.total - result.score} galat
+            <Icon name="x" className="h-3.5 w-3.5" /> {result.total - result.score} incorrect
           </span>
           <span className="chip bg-lemon-soft">
             <Icon name="clock" className="h-3.5 w-3.5" /> {formatTime(elapsed)}
           </span>
         </div>
         <Link href="/dashboard" className="btn btn-grape mt-7 px-6 py-3">
-          Dashboard par wapas
+          Back to dashboard
         </Link>
       </div>
     );
@@ -146,11 +146,11 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
   if (phase === "review") {
     return (
       <div className="card anim-pop mx-auto max-w-2xl p-6 sm:p-8">
-        <h1 className="font-display text-3xl font-extrabold">Jawab check karein</h1>
+        <h1 className="font-display text-3xl font-extrabold">Review answers</h1>
         <p className="mt-1 text-muted">
           {unanswered === 0
-            ? "Saare sawalon ke jawab ho gaye. Submit se pehle aakhri nazar dal lein."
-            : `${unanswered} sawal ka jawab baqi hai. Submit karne ke liye sab ka jawab dein.`}
+            ? "All questions are answered. Review them before submitting."
+            : `${unanswered} ${unanswered === 1 ? "question" : "questions"} unanswered. Answer all questions before submitting.`}
         </p>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">
           {questions.map((q, i) => {
@@ -179,17 +179,17 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           <button onClick={() => setPhase("playing")} className="btn">
-            <Icon name="arrowLeft" className="h-4 w-4" /> Sawalon par wapas
+            <Icon name="arrowLeft" className="h-4 w-4" /> Back to questions
           </button>
           <button onClick={() => setConfirmOpen(true)} disabled={unanswered > 0} className="btn btn-mint">
-            Submit karein <Icon name="check" className="h-4 w-4" />
+            Submit <Icon name="check" className="h-4 w-4" />
           </button>
         </div>
         <ConfirmDialog
           open={confirmOpen}
-          title="Quiz submit karein?"
-          message="Submit karne ke baad jawab badle nahi ja sakte aur quiz dobara nahi diya ja sakta."
-          confirmLabel="Haan, submit karo"
+          title="Submit quiz?"
+          message="Answers cannot be changed after submission, and this quiz cannot be taken again."
+          confirmLabel="Yes, submit"
           loading={loading}
           onConfirm={submit}
           onCancel={() => setConfirmOpen(false)}
@@ -204,7 +204,7 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
     <div className="mx-auto max-w-2xl">
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="chip bg-grape-soft">
-          Sawal {index + 1} / {questions.length}
+          Question {index + 1} / {questions.length}
         </span>
         <span className="chip bg-lemon-soft tabular-nums">
           <Icon name="clock" className="h-3.5 w-3.5" /> {formatTime(elapsed)}
@@ -218,14 +218,14 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
         />
       </div>
 
-      <nav className="mt-4 flex flex-wrap gap-2" aria-label="Sawalon ki list">
+      <nav className="mt-4 flex flex-wrap gap-2" aria-label="Question list">
         {questions.map((q, i) => {
           const done = answers[q.id] !== undefined;
           return (
             <button
               key={q.id}
               onClick={() => setIndex(i)}
-              aria-label={`Sawal ${i + 1}${done ? ", jawab ho gaya" : ""}${flagged[q.id] ? ", flag laga hai" : ""}`}
+              aria-label={`Question ${i + 1}${done ? ", answered" : ""}${flagged[q.id] ? ", flagged" : ""}`}
               aria-current={i === index}
               className="relative grid h-9 w-9 place-items-center rounded-lg border-2 border-edge text-sm font-extrabold text-[#1b1446] transition-transform hover:-translate-y-0.5"
               style={{
@@ -249,7 +249,7 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
             className="btn btn-sm shrink-0"
             aria-pressed={!!flagged[current.id]}
             style={flagged[current.id] ? { background: "var(--bubblegum)", color: "#1b1446" } : undefined}
-            title="Baad mein dekhne ke liye flag lagayein"
+            title="Flag to review later"
           >
             <Icon name="flag" className="h-4 w-4" />
             <span className="hidden sm:inline">Flag</span>
@@ -276,15 +276,15 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
 
       <div className="mt-5 flex justify-between gap-3">
         <button onClick={() => setIndex((i) => i - 1)} disabled={index === 0} className="btn">
-          <Icon name="arrowLeft" className="h-4 w-4" /> Pichla
+          <Icon name="arrowLeft" className="h-4 w-4" /> Previous
         </button>
         {isLast ? (
           <button onClick={() => setPhase("review")} className="btn btn-grape">
-            Jawab check karein <Icon name="check" className="h-4 w-4" />
+            Review answers <Icon name="check" className="h-4 w-4" />
           </button>
         ) : (
           <button onClick={() => setIndex((i) => i + 1)} className="btn btn-grape">
-            Agla <Icon name="arrowRight" className="h-4 w-4" />
+            Next <Icon name="arrowRight" className="h-4 w-4" />
           </button>
         )}
       </div>
