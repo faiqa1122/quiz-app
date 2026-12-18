@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// NestJS backend ka address (sirf server ke andar istemal hota hai)
+// NestJS backend address (used only inside the server).
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:4000";
 
 const nextConfig: NextConfig = {
@@ -16,8 +16,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Browser sirf /api/... bolta hai, Next.js usay chupke se NestJS ko bhej deta hai.
-  // Is tarah cookie aur CORS ke masle nahi aate.
+  // The browser only calls /api/...; Next.js forwards requests to NestJS.
+  // This keeps cookies and CORS handling straightforward.
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
   },

@@ -4,8 +4,8 @@ import type { User } from "./types";
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:4000";
 
 /**
- * Server par NestJS se data mangwata hai.
- * Browser ki cookie saath bhejta hai, taake backend jaan sake ke kaun hai.
+ * Fetches data from NestJS on the server.
+ * Sends the browser cookie so the backend knows who is making the request.
  */
 export async function serverFetch<T>(
   path: string,
@@ -19,12 +19,12 @@ export async function serverFetch<T>(
     if (!res.ok) return { status: res.status, data: null };
     return { status: res.status, data: (await res.json()) as T };
   } catch {
-    // Backend band ho to bhi page crash na ho
+    // Avoid crashing the page when the backend is unavailable.
     return { status: 503, data: null };
   }
 }
 
-/** Login hua user, ya login na ho to null */
+/** The logged-in user, or null if not authenticated. */
 export async function getUser(): Promise<User | null> {
   const { data } = await serverFetch<User>("/auth/me");
   return data;

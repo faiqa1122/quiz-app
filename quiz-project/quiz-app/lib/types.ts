@@ -24,7 +24,7 @@ export type Question = {
   id: string;
   text: string;
   options: string[];
-  correctIndex?: number; // sirf quiz ke teacher ko milta hai
+  correctIndex?: number; // Visible only to the quiz teacher
 };
 
 export type QuizDetail = {

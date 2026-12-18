@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Pehli layer (darwaza): bina login cookie ke protected pages nahi khulte.
- * Ye sirf jaldi wala check hai. Asli check har page mein aur NestJS ke guards mein hota hai.
+ * First security layer: protected pages require a login cookie.
+ * This is a quick check; the final checks are on each page and in NestJS guards.
  */
 export function proxy(req: NextRequest) {
   const hasSession = req.cookies.has("session");

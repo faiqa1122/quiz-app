@@ -1,0 +1,56 @@
+export const percent = (score: number, total: number) =>
+  total === 0 ? 0 : Math.round((score / total) * 100);
+
+export function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Karachi",
+  });
+}
+
+export function formatTime(totalSeconds: number) {
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/** Message and color based on percentage */
+export function grade(p: number) {
+  if (p >= 90) return { label: "Excellent!", color: "var(--mint)" };
+  if (p >= 75) return { label: "Very good", color: "var(--sky)" };
+  if (p >= 60) return { label: "Good", color: "var(--lemon)" };
+  if (p >= 40) return { label: "Needs more practice", color: "var(--tangerine)" };
+  return { label: "Try again", color: "var(--bubblegum)" };
+}
+
+/** Each quiz receives a color based on its index. */
+export const QUIZ_COLORS = [
+  { bg: "var(--grape)", fg: "#ffffff" },
+  { bg: "var(--tangerine)", fg: "#1b1446" },
+  { bg: "var(--mint)", fg: "#1b1446" },
+  { bg: "var(--bubblegum)", fg: "#1b1446" },
+  { bg: "var(--sky)", fg: "#1b1446" },
+  { bg: "var(--lemon)", fg: "#1b1446" },
+];
+
+export const colorFor = (i: number) => QUIZ_COLORS[i % QUIZ_COLORS.length];
+
+/** Prevent spreadsheet formula execution for cells starting with =, +, -, or @. */
+function csvCell(value: string | number) {
+  let s = String(value);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+export function downloadCsv(filename: string, rows: (string | number)[][]) {
+  const csv = rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
