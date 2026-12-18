@@ -17,26 +17,29 @@ export default function AuthShell({
   return (
     <main className="mx-auto grid min-h-screen w-full max-w-5xl items-center gap-10 px-4 py-8 md:grid-cols-[1fr_1.05fr]">
       <aside
-        className="relative hidden min-h-[460px] overflow-hidden rounded-[28px] border-2 border-edge p-8 text-white shadow-hard md:block"
-        style={{ background: "var(--grape)" }}
+        className="relative hidden min-h-[460px] overflow-hidden rounded-2xl p-8 text-white md:block"
+        style={{ background: "#26324a" }}
       >
         <Link href="/" className="relative z-10 flex items-center gap-2 font-display text-xl font-extrabold">
           <Icon name="bolt" className="h-6 w-6" /> QuizSpark
         </Link>
         <h2 className="relative z-10 mt-6 max-w-xs font-display text-3xl font-extrabold leading-tight">
-          Class ka har quiz, ek jagah.
+          Every class quiz in one place.
         </h2>
-        <div className="anim-float absolute left-8 top-44 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--tangerine)", ["--r" as string]: "-4deg" }}>
-          <p className="font-bold">A teacher creates a quiz</p>
-          <p className="text-sm">Questions, 4 options, and correct answers</p>
-        </div>
-        <div className="anim-float absolute right-6 top-64 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--mint)", ["--r" as string]: "3deg", animationDelay: "-1.5s" }}>
-          <p className="font-bold">A student takes the quiz</p>
-          <p className="text-sm">Answer questions one at a time with a timer</p>
-        </div>
-        <div className="anim-float absolute bottom-8 left-14 w-56 rounded-2xl border-2 border-edge p-4 text-[#1b1446] shadow-hard" style={{ background: "var(--lemon)", ["--r" as string]: "-2deg", animationDelay: "-3s" }}>
-          <p className="font-bold">Scores arrive instantly</p>
-          <p className="text-sm">Results are also visible to the teacher</p>
+        <div className="relative z-10 mt-8 space-y-3">
+          {[
+            ["01", "Create", "Teachers add questions and answers"],
+            ["02", "Complete", "Students work through quizzes at their pace"],
+            ["03", "Review", "Scores and results stay organized"],
+          ].map(([number, title, text]) => (
+            <div key={number} className="flex gap-3 rounded-xl border border-white/15 bg-white/5 p-4">
+              <span className="text-sm font-bold text-white/60">{number}</span>
+              <div>
+                <p className="font-bold">{title}</p>
+                <p className="mt-0.5 text-sm text-white/70">{text}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </aside>
 

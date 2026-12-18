@@ -2,14 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import ScoreRing from "./ScoreRing";
 import Icon from "./ui/Icon";
 import { colorFor, formatDate, grade, percent } from "@/lib/utils";
 import type { MyAttempt, QuizSummary } from "@/lib/types";
 
 type Filter = "all" | "pending" | "done";
-
-const TITLES = ["New student", "Learner", "Quiz enthusiast", "Quiz master", "Quiz legend"];
 
 export default function StudentDashboard({
   name,
@@ -32,16 +29,10 @@ export default function StudentDashboard({
   const stats = useMemo(() => {
     const percents = attempts.map((a) => percent(a.score, a.total));
     const avg = percents.length ? Math.round(percents.reduce((s, p) => s + p, 0) / percents.length) : 0;
-    const best = percents.length ? Math.max(...percents) : 0;
-    const xp = attempts.reduce((s, a) => s + a.score * 10, 0);
     return {
       pending: quizzes.filter((q) => !q.attempted).length,
       done: attempts.length,
       avg,
-      best,
-      xp,
-      level: Math.floor(xp / 100) + 1,
-      levelProgress: xp % 100,
     };
   }, [quizzes, attempts]);
 
@@ -62,59 +53,47 @@ export default function StudentDashboard({
   ];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <section className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="card p-6" style={{ background: "var(--grape)", color: "#fff" }}>
-          <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Hello, {firstName}
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-muted">Student dashboard</p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
+            Welcome back, {firstName}
           </h1>
-          <p className="mt-2 max-w-md font-medium text-white/85">
-            {stats.pending > 0
-              ? `${stats.pending} new quizzes are waiting for you.`
-              : stats.done > 0
-                ? "You have completed all quizzes. Well done!"
-                : "No quizzes are available yet. They will appear here when a teacher creates them."}
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="chip text-[#1b1446]" style={{ background: "var(--lemon)" }}>
-              <Icon name="trophy" className="h-3.5 w-3.5" /> Level {stats.level}: {TITLES[Math.min(stats.level - 1, 4)]}
-            </span>
-            <div className="h-3 w-40 overflow-hidden rounded-full border-2 border-edge bg-white/30">
-              <div
-                className="h-full transition-all duration-700"
-                style={{ width: `${stats.levelProgress}%`, background: "var(--lemon)" }}
-              />
-            </div>
-            <span className="text-sm font-semibold">{stats.xp} XP</span>
-          </div>
         </div>
+        <p className="max-w-md text-sm leading-6 text-muted">
+          {stats.pending > 0
+            ? `${stats.pending} ${stats.pending === 1 ? "quiz is" : "quizzes are"} ready for you.`
+            : "You have completed every quiz currently assigned."}
+        </p>
+      </header>
 
-        <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:grid-rows-3 lg:gap-3">
-          {[
-            { label: "Completed quizzes", value: stats.done, bg: "var(--mint)", icon: "check" as const },
-            { label: "Average score", value: `${stats.avg}%`, bg: "var(--sky)", icon: "chart" as const },
-            { label: "Best score", value: `${stats.best}%`, bg: "var(--lemon)", icon: "trophy" as const },
-          ].map((s) => (
-            <div
-              key={s.label}
-              className="card flex items-center justify-between gap-2 p-4 text-[#1b1446]"
-              style={{ background: s.bg }}
-            >
-              <div>
-                <p className="font-display text-3xl font-extrabold leading-none">{s.value}</p>
-                <p className="mt-1 text-sm font-bold">{s.label}</p>
-              </div>
-              <Icon name={s.icon} className="hidden h-8 w-8 opacity-70 sm:block" />
+      <section className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {[
+          { label: "Available", value: quizzes.length, icon: "book" as const },
+          { label: "Completed", value: stats.done, icon: "check" as const },
+          { label: "Average score", value: `${stats.avg}%`, icon: "chart" as const },
+        ].map((s) => (
+          <div key={s.label} className="card flex items-center gap-3 p-4">
+            <span className="grid h-10 w-10 place-items-center rounded-lg bg-grape-soft">
+              <Icon name={s.icon} className="h-5 w-5 text-grape" />
+            </span>
+            <div>
+              <p className="font-display text-2xl font-extrabold leading-none">{s.value}</p>
+              <p className="mt-1 text-sm text-muted">{s.label}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
-      <section className="mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
+      <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-extrabold">Quizzes</h2>
-            <label className="relative w-full sm:w-64">
+            <div>
+              <p className="text-sm text-muted">All quizzes for your class</p>
+              <h2 className="mt-1 font-display text-2xl font-extrabold">Class quizzes</h2>
+            </div>
+            <label className="relative w-full sm:w-72">
               <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 value={query}
@@ -155,36 +134,44 @@ export default function StudentDashboard({
               </p>
             </div>
           ) : (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <div className="mt-5 divide-y divide-edge/30 rounded-xl border border-edge/30 bg-surface">
               {visible.map(({ q, color }) => {
                 const attempt = attemptByQuiz.get(q.id);
                 const p = attempt ? percent(attempt.score, attempt.total) : 0;
                 return (
-                  <article key={q.id} className="card flex flex-col overflow-hidden">
-                    <div className="p-4" style={{ background: color.bg, color: color.fg }}>
-                      <h3 className="font-display text-xl font-extrabold leading-snug">{q.title}</h3>
-                      <p className="mt-1 text-sm font-semibold opacity-90">Teacher: {q.teacher}</p>
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                      <p className="text-sm text-muted">{q.description || "No description provided."}</p>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="chip">
-                          <Icon name="flag" className="h-3.5 w-3.5" /> {q.questionCount} questions
-                        </span>
-                        {attempt ? (
-                          <div className="flex items-center gap-2">
-                            <ScoreRing value={p} size={52} color={grade(p).color} />
-                            <span className="text-sm font-bold">
-                              {attempt.score}/{attempt.total}
-                            </span>
-                          </div>
-                        ) : (
-                          <Link href={`/quizzes/${q.id}`} className="btn btn-grape btn-sm">
-                            Start <Icon name="arrowRight" className="h-4 w-4" />
-                          </Link>
+                  <article key={q.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span
+                        className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-lg"
+                        style={{ background: color.bg, color: color.fg }}
+                      >
+                        <Icon name="book" className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="truncate font-display text-lg font-extrabold">{q.title}</h3>
+                        <p className="mt-1 text-sm text-muted">
+                          {q.teacher} · {q.questionCount} {q.questionCount === 1 ? "question" : "questions"}
+                        </p>
+                        {q.description && (
+                          <p className="mt-1 line-clamp-1 text-sm text-muted">{q.description}</p>
                         )}
                       </div>
                     </div>
+                    {attempt ? (
+                      <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+                        <div className="text-right">
+                          <p className="text-sm font-bold">{attempt.score}/{attempt.total}</p>
+                          <p className="text-xs text-muted">{grade(p).label}</p>
+                        </div>
+                        <Link href={`/quizzes/${q.id}`} className="btn btn-sm">
+                          Review
+                        </Link>
+                      </div>
+                    ) : (
+                      <Link href={`/quizzes/${q.id}`} className="btn btn-grape btn-sm shrink-0">
+                        Start quiz <Icon name="arrowRight" className="h-4 w-4" />
+                      </Link>
+                    )}
                   </article>
                 );
               })}
@@ -213,7 +200,7 @@ export default function StudentDashboard({
                         {a.score}/{a.total}
                       </span>
                     </div>
-                    <div className="mt-3 h-3 overflow-hidden rounded-full border-2 border-edge">
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-edge/40">
                       <div className="h-full" style={{ width: `${p}%`, background: g.color }} />
                     </div>
                     <p className="mt-2 text-xs font-semibold text-muted">

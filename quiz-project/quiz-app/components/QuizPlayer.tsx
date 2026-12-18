@@ -211,7 +211,7 @@ export default function QuizPlayer({ quiz }: { quiz: QuizDetail }) {
         </span>
       </div>
 
-      <div className="h-4 overflow-hidden rounded-full border-2 border-edge bg-surface" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount}>
+      <div className="h-2 overflow-hidden rounded-full bg-edge/40" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount}>
         <div
           className="h-full transition-all duration-500"
           style={{ width: `${(answeredCount / questions.length) * 100}%`, background: "var(--mint)" }}

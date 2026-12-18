@@ -16,8 +16,8 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       className="btn btn-sm"
-      aria-label="Light ya dark theme badlein"
-      title="Theme badlein"
+      aria-label="Switch between light and dark theme"
+      title="Change theme"
     >
       <Icon name="sun" className="hidden h-5 w-5 dark:block" />
       <Icon name="moon" className="h-5 w-5 dark:hidden" />

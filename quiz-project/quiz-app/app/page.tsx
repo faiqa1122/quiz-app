@@ -17,36 +17,36 @@ const FEATURES: {
     icon: "book",
     title: "Teachers create their own quizzes",
     text: "Write questions, add 4 options, and choose the correct answer. Duplicate questions or move them up and down.",
-    bg: "var(--tangerine)",
-    span: "md:col-span-3",
+    bg: "var(--surface)",
+    span: "md:col-span-1",
   },
   {
     icon: "clock",
     title: "Timer and keyboard shortcuts",
     text: "Students can press 1 through 4 to select answers and use arrow keys to change questions.",
-    bg: "var(--mint)",
-    span: "md:col-span-3",
+    bg: "var(--surface)",
+    span: "md:col-span-1",
   },
   {
     icon: "chart",
     title: "Results at a glance",
     text: "View every student's score, the quiz average, and top performers. Download results as CSV.",
-    bg: "var(--sky)",
-    span: "md:col-span-2",
+    bg: "var(--surface)",
+    span: "md:col-span-1",
   },
   {
     icon: "shield",
     title: "Answers stay hidden",
     text: "Students never see the correct answers, and scores are calculated on the server.",
-    bg: "var(--bubblegum)",
-    span: "md:col-span-2",
+    bg: "var(--surface)",
+    span: "md:col-span-1",
   },
   {
     icon: "moon",
     title: "Light and dark themes",
     text: "Switch to dark mode with one click when studying at night.",
-    bg: "var(--lemon)",
-    span: "md:col-span-2",
+    bg: "var(--surface)",
+    span: "md:col-span-1",
   },
 ];
 
@@ -78,15 +78,14 @@ export default async function Home() {
       <section className="grid items-center gap-10 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
         <div>
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-            Create quizzes. Take quizzes. View scores instantly.
+            Quizzes that keep everyone in sync.
           </h1>
           <p className="mt-5 max-w-lg text-lg text-muted">
-            A simple place for your class: teachers write questions, students submit answers, and
-            both see results immediately.
+            Create, share, and review class quizzes without adding extra steps for teachers or students.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/signup" className="btn btn-grape px-6 py-3 text-lg">
-              Create a free account
+              Get started
               <Icon name="arrowRight" />
             </Link>
             <Link href="/login" className="btn px-6 py-3 text-lg">
@@ -98,8 +97,8 @@ export default async function Home() {
       </section>
 
       <section className="py-10">
-        <h2 className="font-display text-3xl font-extrabold">Features</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-6">
+        <h2 className="font-display text-3xl font-extrabold">Built for the classroom</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {FEATURES.map((f) => (
             <div
               key={f.title}

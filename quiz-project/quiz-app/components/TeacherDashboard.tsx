@@ -116,9 +116,10 @@ export default function TeacherDashboard({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <div className="card p-6" style={{ background: "var(--tangerine)", color: "#1b1446" }}>
-        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Teacher panel, {firstName}</h1>
-        <p className="mt-1 font-semibold">Create quizzes and view your students' scores.</p>
+      <div className="card p-6">
+        <p className="text-sm font-semibold text-muted">Teacher workspace</p>
+        <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">{firstName}'s dashboard</h1>
+        <p className="mt-1 text-muted">Create quizzes and review student progress.</p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2" role="tablist">
@@ -142,14 +143,14 @@ export default function TeacherDashboard({
           <div className="anim-pop space-y-6">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {[
-                { label: "Quizzes", value: quizzes.length, bg: "var(--grape)", fg: "#fff" },
-                { label: "Total attempts", value: attempts.length, bg: "var(--mint)", fg: "#1b1446" },
-                { label: "Students", value: stats.students, bg: "var(--sky)", fg: "#1b1446" },
-                { label: "Average score", value: `${stats.avg}%`, bg: "var(--lemon)", fg: "#1b1446" },
+                { label: "Quizzes", value: quizzes.length },
+                { label: "Attempts", value: attempts.length },
+                { label: "Students", value: stats.students },
+                { label: "Average score", value: `${stats.avg}%` },
               ].map((s) => (
-                <div key={s.label} className="card p-4" style={{ background: s.bg, color: s.fg }}>
-                  <p className="font-display text-4xl font-extrabold leading-none">{s.value}</p>
-                  <p className="mt-2 text-sm font-bold">{s.label}</p>
+                <div key={s.label} className="card p-4">
+                  <p className="font-display text-3xl font-extrabold leading-none">{s.value}</p>
+                  <p className="mt-2 text-sm text-muted">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -183,7 +184,7 @@ export default function TeacherDashboard({
               </section>
 
               <section className="card p-5">
-                <h2 className="font-display text-xl font-extrabold">Har quiz ka average</h2>
+                <h2 className="font-display text-xl font-extrabold">Average by quiz</h2>
                 {quizzes.length === 0 ? (
                   <p className="mt-3 text-muted">Create a quiz first.</p>
                 ) : (

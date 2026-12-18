@@ -55,13 +55,13 @@ export default function HeroDemo() {
   }
 
   return (
-    <div className="card anim-float relative p-5 sm:p-6" style={{ ["--r" as string]: "1.5deg" }}>
+    <div className="card relative p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <span className="chip bg-lemon-soft">
           <Icon name="sparkle" className="h-3.5 w-3.5" /> Try it yourself
         </span>
         <span className="text-sm font-bold text-muted">
-          {finished ? "Khatam" : `${index + 1} / ${QUESTIONS.length}`}
+          {finished ? "Complete" : `${index + 1} / ${QUESTIONS.length}`}
         </span>
       </div>
 

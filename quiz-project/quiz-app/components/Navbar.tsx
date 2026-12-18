@@ -8,8 +8,7 @@ export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="flex items-center gap-2 font-display text-xl font-extrabold">
       <span
-        className="grid h-9 w-9 place-items-center rounded-xl border-2 border-edge bg-lemon text-[#1b1446] shadow-hard"
-        style={{ boxShadow: "2px 2px 0 var(--shadow-c)" }}
+        className="grid h-9 w-9 place-items-center rounded-lg bg-grape text-white"
       >
         <Icon name="bolt" className="h-5 w-5" />
       </span>
@@ -23,7 +22,7 @@ export default function Navbar({ user }: { user: User }) {
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-edge bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-edge bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Brand href={home} />
         <div className="flex items-center gap-2 sm:gap-3">

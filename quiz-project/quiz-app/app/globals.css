@@ -1,30 +1,30 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Rang: kaagaz (paper), siyahi (ink) aur 6 chamakdaar rang */
+/* Neutral application palette with one restrained accent color */
 :root {
-  --paper: #f4f0ff;
+  --paper: #f7f8fa;
   --surface: #ffffff;
-  --text: #1b1446;
-  --muted: #655d8a;
-  --edge: #1b1446;
-  --shadow-c: #1b1446;
+  --text: #172033;
+  --muted: #667085;
+  --edge: #dfe3ea;
+  --shadow-c: #cbd2dc;
 
-  --grape: #6c3bff;
-  --tangerine: #ff7a1a;
-  --bubblegum: #ff5fa2;
-  --mint: #19d3a2;
-  --lemon: #ffd23f;
-  --sky: #3bb6ff;
+  --grape: #4f46e5;
+  --tangerine: #ea7a34;
+  --bubblegum: #d65b84;
+  --mint: #169b77;
+  --lemon: #d89c20;
+  --sky: #3a82d1;
 }
 
 .dark {
-  --paper: #120e2b;
-  --surface: #1d1845;
-  --text: #f3efff;
-  --muted: #a9a1d8;
-  --edge: #4d41ad;
-  --shadow-c: #070516;
+  --paper: #111827;
+  --surface: #192132;
+  --text: #f3f4f6;
+  --muted: #aab2c0;
+  --edge: #30394a;
+  --shadow-c: #0b1020;
 }
 
 @theme inline {
@@ -49,11 +49,6 @@ html {
 
 body {
   background-color: var(--paper);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--edge) 16%, transparent) 1.2px,
-    transparent 1.2px
-  );
-  background-size: 22px 22px;
   color: var(--text);
   font-family: var(--font-body), system-ui, sans-serif;
 }
@@ -66,9 +61,9 @@ body {
 /* ---------- Building blocks ---------- */
 .card {
   background: var(--surface);
-  border: 2px solid var(--edge);
-  border-radius: 20px;
-  box-shadow: 4px 4px 0 var(--shadow-c);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-c) 38%, transparent);
 }
 
 .btn {
@@ -76,42 +71,41 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.58rem 0.95rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
   background: var(--surface);
-  border: 2px solid var(--edge);
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--shadow-c);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 .btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow-c);
+  background: color-mix(in srgb, var(--surface) 92%, var(--text));
 }
 .btn:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--shadow-c);
+  transform: translateY(1px);
 }
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.btn-grape { background: var(--grape); color: #fff; }
+.btn-grape { background: var(--grape); color: #fff; border-color: var(--grape); }
+.btn-grape:hover:not(:disabled) { background: color-mix(in srgb, var(--grape) 88%, #000); }
 .btn-lemon { background: var(--lemon); color: #1b1446; }
 .btn-mint { background: var(--mint); color: #1b1446; }
 .btn-pink { background: var(--bubblegum); color: #1b1446; }
-.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.85rem; border-radius: 11px; box-shadow: 2px 2px 0 var(--shadow-c); }
+.btn-sm { padding: 0.38rem 0.72rem; font-size: 0.85rem; border-radius: 7px; box-shadow: none; }
 
 .input {
   width: 100%;
   padding: 0.65rem 0.85rem;
   color: var(--text);
   background: var(--surface);
-  border: 2px solid var(--edge);
-  border-radius: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
   outline: none;
   transition: box-shadow 0.12s ease;
 }
@@ -126,8 +120,9 @@ body {
   padding: 0.1rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 700;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 999px;
+  background: var(--surface);
 }
 
 .bg-grape-soft { background: color-mix(in srgb, var(--grape) 16%, var(--surface)); }
@@ -147,18 +142,18 @@ body {
   text-align: left;
   font-weight: 600;
   background: var(--surface);
-  border: 2px solid var(--edge);
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--shadow-c);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-c) 30%, transparent);
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
 }
-.key:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow-c); }
+.key:hover { border-color: color-mix(in srgb, var(--grape) 55%, var(--edge)); }
 .key[aria-pressed="true"] {
-  background: var(--lemon);
-  color: #1b1446;
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--shadow-c);
+  background: color-mix(in srgb, var(--grape) 10%, var(--surface));
+  color: var(--text);
+  border-color: var(--grape);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--grape) 12%, transparent);
 }
 
 /* ---------- Motion (only where useful) ---------- */
